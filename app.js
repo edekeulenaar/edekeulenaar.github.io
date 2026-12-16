@@ -107,7 +107,7 @@
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var ART =
-    '<svg viewBox="0 0 11 13" width="11" height="13" shape-rendering="crispEdges" aria-hidden="true" focusable="false">' +
+    '<svg viewBox="0 0 11 13" width="16" height="19" shape-rendering="crispEdges" aria-hidden="true" focusable="false">' +
       '<g fill="currentColor">' +
         '<rect x="2" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/>' +
         '<rect x="8" y="0" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/>' +
