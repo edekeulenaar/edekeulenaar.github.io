@@ -1,0 +1,42 @@
+[
+ {
+  "name": "FIMI_needs_extraction_AI.csv",
+  "bytes": 2911866,
+  "enc": 903234
+ },
+ {
+  "name": "FIMI_needs_extraction.csv",
+  "bytes": 3444563,
+  "enc": 1158699
+ },
+ {
+  "name": "manifest.csv",
+  "bytes": 1167336,
+  "enc": 197077
+ },
+ {
+  "name": "manifest_keyword_pages.csv",
+  "bytes": 16032787,
+  "enc": 2383369
+ },
+ {
+  "name": "keyword_crawl_sites.csv",
+  "bytes": 44750,
+  "enc": 14640
+ },
+ {
+  "name": "not_downloaded.csv",
+  "bytes": 41925,
+  "enc": 7195
+ },
+ {
+  "name": "FIMI_needs_extraction_prompt.md",
+  "bytes": 5950,
+  "enc": 2457
+ },
+ {
+  "name": "evidence_packs.tar.gz",
+  "bytes": 3713384,
+  "enc": 3713694
+ }
+]

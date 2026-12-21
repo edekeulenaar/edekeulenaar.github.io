@@ -44,6 +44,8 @@ th{font-weight:600}td.n{text-align:end;font-variant-numeric:tabular-nums}
 .key{color:var(--acc);font-weight:700}
 .note{color:var(--soft);font-size:14px}
 ol li,ul li{margin:5px 0}
+.pw{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.pw input{font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:min(100%,320px)}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border:0;border-radius:6px;background:var(--band);color:#fff;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 code{font-size:14px;overflow-wrap:anywhere}
 @media(max-width:600px){table{font-size:13px}.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.5em}}
 </style>
@@ -113,6 +115,11 @@ code{font-size:14px;overflow-wrap:anywhere}
 <h3>Files</h3>
 <p>The files take up 6.3 GB. They are not public. Each actor has a folder with text files in <code>listed_pages</code> and <code>domain_pages</code>, and the original files in <code>raw</code>.</p>
 <div class="scroll"><table><thead><tr><th>File</th><th>Content</th></tr></thead><tbody id="t3"></tbody></table></div>
+<h3 id="data">Data files</h3>
+<p>The result files are available with a password. They are encrypted and decrypted in the browser. The downloaded web pages themselves are not shared here.</p>
+<form id="pwf" class="pw"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><button type="submit">Open</button></form>
+<p id="pwmsg" class="note" role="status"></p>
+<div class="scroll"><table id="dl" hidden><thead><tr><th>File</th><th>Size</th><th></th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
 <section class="band" id="results"><div class="in">
@@ -166,6 +173,15 @@ bars('c2',[['Facebook',239],['X (Twitter)',210],['YouTube',206],['Instagram',195
 bars('c3',[['Ukraine',183],['Russia',161],['France',142],['Germany',127],['China',119],['United Kingdom',103],['Italy',71],['Spain',68],['Poland',68],['Iran',59]],410);
 bars('c4',[['Artificial intelligence',136],['Debunking',79],['OSINT',68],['Machine learning',52],['Large language models',42],['Data analysis',31],['Natural language processing',25],['Prebunking',24]],410);
 bars('c5',[['EDMO',104],['Horizon Europe',68],['Horizon 2020',23],['IBERIFIER',20],['CERV',18],['CEDMO',17],['ECLIPSE',15],['ATHENA',13],['AI4TRUST',12],['AI4Debunk',12]],410);
+const enc=new TextEncoder();let PW='',FILES=[];
+const keyFor=async salt=>crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},await crypto.subtle.importKey('raw',enc.encode(PW),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
+const open1=async name=>{const b=new Uint8Array(await (await fetch('data/'+encodeURIComponent(name)+'.enc')).arrayBuffer());const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},await keyFor(b.slice(0,16)),b.slice(28));return new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))};
+const size=n=>n>1e6?(n/1e6).toFixed(1)+' MB':Math.round(n/1e3)+' KB';
+document.getElementById('pwf').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('pwmsg');PW=document.getElementById('pw').value;m.textContent='Checking…';
+ try{FILES=await (await fetch('data/files.json')).json();await (await open1('not_downloaded.csv')).getReader().read();}catch(x){m.textContent='Wrong password.';return}
+ m.textContent='';const t=document.getElementById('dl');t.hidden=false;t.tBodies[0].innerHTML=FILES.map((f,i)=>`<tr><td>${esc(f.name)}</td><td class="n">${size(f.bytes)}</td><td><button type="button" data-i="${i}">Download</button></td></tr>`).join('')});
+document.getElementById('dl').addEventListener('click',async e=>{const i=e.target.dataset?.i;if(i==null)return;const f=FILES[i];e.target.textContent='Decrypting…';
+ try{const blob=await new Response(await open1(f.name)).blob();const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);e.target.textContent='Download'}catch(x){e.target.textContent='Failed'}});
 bars('c6',[['ChatGPT',88],['Yandex',25],['CrowdTangle',21],['Google Lens',14],['Wayback Machine',13],['TinEye',12],['WeVerify',10]],410);
 }
 </script>
