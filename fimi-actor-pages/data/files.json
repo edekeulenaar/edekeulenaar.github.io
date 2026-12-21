@@ -1,5 +1,15 @@
 [
  {
+  "name": "FIMI_stakeholder_URLs.csv",
+  "bytes": 725368,
+  "enc": 106874
+ },
+ {
+  "name": "FIMI_new_actor_candidates_PoP.csv",
+  "bytes": 125077,
+  "enc": 16607
+ },
+ {
   "name": "FIMI_needs_extraction_AI.csv",
   "bytes": 2911866,
   "enc": 903234
@@ -10,9 +20,24 @@
   "enc": 1158699
  },
  {
+  "name": "FIMI_needs_extraction_prompt.md",
+  "bytes": 5950,
+  "enc": 2457
+ },
+ {
+  "name": "evidence_packs.tar.gz",
+  "bytes": 3713384,
+  "enc": 3713694
+ },
+ {
   "name": "manifest.csv",
-  "bytes": 1167336,
-  "enc": 197077
+  "bytes": 1175705,
+  "enc": 198585
+ },
+ {
+  "name": "not_downloaded.csv",
+  "bytes": 35634,
+  "enc": 6390
  },
  {
   "name": "manifest_keyword_pages.csv",
@@ -23,20 +48,5 @@
   "name": "keyword_crawl_sites.csv",
   "bytes": 44750,
   "enc": 14640
- },
- {
-  "name": "not_downloaded.csv",
-  "bytes": 41925,
-  "enc": 7195
- },
- {
-  "name": "FIMI_needs_extraction_prompt.md",
-  "bytes": 5950,
-  "enc": 2457
- },
- {
-  "name": "evidence_packs.tar.gz",
-  "bytes": 3713384,
-  "enc": 3713694
  }
 ]
