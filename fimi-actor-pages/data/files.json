@@ -5,6 +5,16 @@
   "enc": 106874
  },
  {
+  "name": "FIMI_search_queries.json",
+  "bytes": 86005,
+  "enc": 22381
+ },
+ {
+  "name": "FIMI_focus_by_actor.csv",
+  "bytes": 55890,
+  "enc": 14850
+ },
+ {
   "name": "FIMI_new_actor_candidates_PoP.csv",
   "bytes": 125077,
   "enc": 16607
